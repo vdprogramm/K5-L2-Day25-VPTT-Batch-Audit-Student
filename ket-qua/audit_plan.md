@@ -50,4 +50,5 @@ Cách rút box: ưu tiên mở tối đa 3 box bị cảnh báo nặng nhất (k
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
--
+- thay đổi 15:35: Bổ sung kiểm tra hướng làn đường cho `Cyclist` (`|cos(yaw)| > 0,7`, làn `y < 0` đi `+x`, làn `y > 3` đi `-x`, ngưỡng ngược hướng `≥ 65%` với `n_aligned ≥ 10`) song song với chỉ số `Cyclist` vs `Car ≤ 8 m` trong `batch_rule_yaw`, vì ở `lo3` chỉ có `17` cặp trong bán kính `8 m` (xe đỗ/rẽ gây nhiễu còn `41,2%`) trong khi kiểm tra theo làn cho tín hiệu rõ `18/21 (85,7%)` ngược hướng và giảm tối thiểu `0,25 → 0,25 m` đồng thuận 2 lớp (`gain ≥ 15%`) ở `batch_rule_xy` để tránh báo nhầm `lo4` (chỉ co kích thước `Car`).
+

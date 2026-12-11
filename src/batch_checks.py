@@ -108,23 +108,206 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
+MIN_CLASS_N = 12
+
+
+def _yaw_diff(a, b):
+    d = abs(a - b) % math.tau
+    return min(d, math.tau - d)
+
+
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """L-Z: check median (base - ground_z) and median base against REF_BASE on classes with n >= 12."""
     evidence, flag = {}, False
     for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+        grp = [b for b in lot if b["label"] == cls]
+        if not grp:
             continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
+        key = cls.lower()
+        evidence[f"n_{key}"] = len(grp)
+        if len(grp) < MIN_CLASS_N:
+            continue
+        med_base = round(statistics.median(base(b) for b in grp), 3)
+        evidence[f"median_base_{key}"] = med_base
+        evidence[f"ref_base_{key}"] = ref
+        diffs = []
+        for b in grp:
+            gz = ctx.ground_z(b)
+            if gz is not None:
+                diffs.append(base(b) - gz)
+        if len(diffs) >= MIN_CLASS_N:
+            med_dg = round(statistics.median(diffs), 3)
+            e2_rate = round(sum(abs(d) > 0.3 for d in diffs) / len(diffs), 3)
+            evidence[f"median_base_minus_ground_{key}"] = med_dg
+            evidence[f"e2_rate_{key}"] = e2_rate
+            if abs(med_dg) > 0.35:
+                flag = True
+        elif abs(med_base - ref) > 0.30:
             flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """L-SIZE: check median (l, w, h) vs Table 4.3 and E3 rate on classes with n >= 12."""
+    evidence, flag = {}, False
+    for cls, bounds in SIZES.items():
+        grp = [b for b in lot if b["label"] == cls]
+        if len(grp) < MIN_CLASS_N:
+            continue
+        key = cls.lower()
+        med_l = round(statistics.median(b["l"] for b in grp), 3)
+        med_w = round(statistics.median(b["w"] for b in grp), 3)
+        med_h = round(statistics.median(b["h"] for b in grp), 3)
+        in_43 = sum(all(lo <= b[k] <= hi for k, (lo, hi) in zip("lwh", bounds)) for b in grp) / len(grp)
+        e3 = sum(len(rule_size(b, ctx)) > 0 for b in grp) / len(grp)
+        med_out = any(not (lo <= val <= hi) for val, (lo, hi) in zip((med_l, med_w, med_h), bounds))
+        evidence[f"n_{key}"] = len(grp)
+        evidence[f"median_lwh_{key}"] = [med_l, med_w, med_h]
+        evidence[f"in_table_4_3_{key}"] = round(in_43, 3)
+        evidence[f"e3_rate_{key}"] = round(e3, 3)
+        if med_out and (in_43 < 0.25 or e3 >= 0.30):
+            flag = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def _xy_grid_shift(boxes, ctx):
+    """Find (dx, dy) maximizing above-ground LiDAR points inside boxes using coarse-then-fine grid."""
+    def count_at(dx0, dy0):
+        total = 0
+        for b in boxes:
+            pts = ctx.points(b["frame"])
+            ddx = pts[:, 0] - (b["x"] + dx0)
+            ddy = pts[:, 1] - (b["y"] + dy0)
+            c, s = math.cos(b["yaw"]), math.sin(b["yaw"])
+            u = np.abs(c * ddx + s * ddy)
+            v = np.abs(-s * ddx + c * ddy)
+            z_lo = b["z"] - b["h"] / 2 + 0.25
+            z_hi = b["z"] + b["h"] / 2
+            m = (u <= b["l"] / 2) & (v <= b["w"] / 2) & (pts[:, 2] >= z_lo) & (pts[:, 2] <= z_hi)
+            total += int(np.count_nonzero(m))
+        return total
+
+    zero_cnt = count_at(0.0, 0.0)
+    best_cnt, best_dx, best_dy = zero_cnt, 0.0, 0.0
+    for dx0 in np.round(np.arange(-0.8, 0.81, 0.2), 2):
+        for dy0 in np.round(np.arange(-0.8, 0.81, 0.2), 2):
+            c = count_at(float(dx0), float(dy0))
+            if c > best_cnt:
+                best_cnt, best_dx, best_dy = c, float(dx0), float(dy0)
+    cx, cy = best_dx, best_dy
+    for dx0 in np.round(np.arange(cx - 0.15, cx + 0.16, 0.05), 2):
+        for dy0 in np.round(np.arange(cy - 0.15, cy + 0.16, 0.05), 2):
+            c = count_at(float(dx0), float(dy0))
+            if c > best_cnt:
+                best_cnt, best_dx, best_dy = c, float(dx0), float(dy0)
+    gain = (best_cnt - zero_cnt) / max(zero_cnt, 1)
+    return round(best_dx, 2), round(best_dy, 2), zero_cnt, best_cnt, round(gain, 3)
+
+
+def batch_rule_xy(lot, ctx):
+    """L-XY: detect whole-lot horizontal offset (dx, dy) consistent across >= 2 classes (n >= 12)."""
+    evidence = {}
+    candidates = []
+    for cls in SIZES:
+        grp = [b for b in lot if b["label"] == cls]
+        if len(grp) < MIN_CLASS_N:
+            continue
+        dx, dy, c0, c1, gain = _xy_grid_shift(grp, ctx)
+        key = cls.lower()
+        evidence[f"shift_{key}"] = [dx, dy]
+        evidence[f"pts_{key}"] = [c0, c1]
+        evidence[f"gain_{key}"] = gain
+        if math.hypot(dx, dy) >= 0.25 and gain >= 0.15:
+            candidates.append((cls, dx, dy, gain))
+    flag = False
+    if len(candidates) >= 2:
+        for i in range(len(candidates)):
+            for j in range(i + 1, len(candidates)):
+                if math.hypot(candidates[i][1] - candidates[j][1], candidates[i][2] - candidates[j][2]) <= 0.30:
+                    flag = True
+    if flag:
+        dx_all, dy_all, a0, a1, again = _xy_grid_shift(lot, ctx)
+        evidence["shift_all"] = [dx_all, dy_all]
+        evidence["pts_all"] = [a0, a1]
+        evidence["gain_all"] = again
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """L-YAW: check Cyclist lane-direction flip + Car neighbor yaw, and Car 90-deg rotation."""
+    evidence, flag = {}, False
+
+    # 1) Cyclist orientation against road traffic lanes (y<0 right lane -> +x, y>3 left lane -> -x)
+    #    and nearest Car within 8 m (ctx.neighbors).
+    cycs = [b for b in lot if b["label"] == "Cyclist"]
+    if len(cycs) >= MIN_CLASS_N:
+        aligned = [b for b in cycs if abs(math.cos(b["yaw"])) > 0.7 and (b["y"] < 0 or b["y"] > 3)]
+        wrong_lane = sum(
+            (b["y"] < 0 and math.cos(b["yaw"]) < -0.7) or (b["y"] > 3 and math.cos(b["yaw"]) > 0.7)
+            for b in aligned
+        )
+        pairs, opp_car = 0, 0
+        for b in cycs:
+            cars = [n for n in ctx.neighbors(b, 8.0) if n["label"] == "Car"]
+            if cars:
+                nearest = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+                pairs += 1
+                if _yaw_diff(b["yaw"], nearest["yaw"]) > math.radians(135):
+                    opp_car += 1
+        opp_lane_rate = round(wrong_lane / len(aligned), 3) if aligned else 0.0
+        opp_car_rate = round(opp_car / pairs, 3) if pairs else 0.0
+        evidence["cyclist_lane_aligned_n"] = len(aligned)
+        evidence["cyclist_lane_opposite_n"] = wrong_lane
+        evidence["cyclist_lane_opposite_rate"] = opp_lane_rate
+        evidence["cyclist_vs_car8m_pairs"] = pairs
+        evidence["cyclist_vs_car8m_opp_rate"] = opp_car_rate
+        if len(aligned) >= 10 and opp_lane_rate >= 0.65:
+            flag = True
+
+    # 2) Car 90-deg rotation check via point spread along local u vs v axes
+    cars = [b for b in lot if b["label"] == "Car"]
+    if len(cars) >= MIN_CLASS_N:
+        rot90, rot_n = 0, 0
+        for b in cars:
+            pts = ctx.points(b["frame"])
+            rad = max(b["l"], b["w"]) / 2
+            gz = ctx.ground_z(b)
+            g_ref = gz if gz is not None else REF_BASE["Car"]
+            dx, dy = pts[:, 0] - b["x"], pts[:, 1] - b["y"]
+            c, s = math.cos(b["yaw"]), math.sin(b["yaw"])
+            u = c * dx + s * dy
+            v = -s * dx + c * dy
+            m = (np.abs(u) <= rad) & (np.abs(v) <= rad) & (pts[:, 2] > g_ref + 0.35) & (pts[:, 2] < g_ref + 2.5)
+            if int(np.count_nonzero(m)) >= 20:
+                rot_n += 1
+                su = float(np.percentile(u[m], 95) - np.percentile(u[m], 5))
+                sv = float(np.percentile(v[m], 95) - np.percentile(v[m], 5))
+                if sv > su * 1.15:
+                    rot90 += 1
+        rot_rate = round(rot90 / rot_n, 3) if rot_n else 0.0
+        evidence["car_rot90_n"] = rot_n
+        evidence["car_rot90_rate"] = rot_rate
+        if rot_n >= MIN_CLASS_N and rot_rate >= 0.50:
+            flag = True
+
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_box_flags(lot, ctx):
+    """L-OTHER: aggregate per-box E2/E3/E6 flag rates per class (n >= 12); flag if E6 >= 50%."""
+    evidence, flag = {}, False
+    for cls in SIZES:
+        grp = [b for b in lot if b["label"] == cls]
+        if len(grp) < MIN_CLASS_N:
+            continue
+        key = cls.lower()
+        e2 = sum(bool(rule_base(b, ctx)) for b in grp) / len(grp)
+        e3 = sum(bool(rule_size(b, ctx)) for b in grp) / len(grp)
+        e6 = sum(bool(rule_points(b, ctx)) for b in grp) / len(grp)
+        evidence[f"rates_{key}"] = {"n": len(grp), "E2": round(e2, 3), "E3": round(e3, 3), "E6": round(e6, 3)}
+        if e6 >= 0.50:
+            flag = True
+    return {"flag": flag, "type": "L-OTHER" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):

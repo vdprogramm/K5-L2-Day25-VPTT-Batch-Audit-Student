@@ -1,0 +1,83 @@
+{
+  "group": "VPTT",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "ALL",
+      "fix": {
+        "dx": -0.35,
+        "dy": 0.35
+      },
+      "evidence": "shift_all [-0.35, 0.35] tang diem LiDAR trong box 28652->43076 (+50.3%; Car +44.9%, Cyclist +72.1%); soi 3 box V2 (pts_in 0-2) va 2 box V3 sau sua (438-853 diem); QC 0/9 loi chinh",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 5,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "khong vuot nguong quy tac ca lo (Car med 4.39x1.83x1.56, base -1.75m, dung huong 86%-92%); soi 4 box (2 V2 + 2 V3) khop LiDAR/camera; QC 0/9 loi chinh",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 4,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.14159
+      },
+      "evidence": "18/21 (85.7%) Cyclist nguoc lan va 7/17 (41.2%) nguoc Car<=8m, cam06/08 xac nhan 3/3 box V2 quay nguoc 180 deg; sau xoay giam nguoc lan con 14.3% va xac minh 2 box V3; QC 1/8 loi le E4 (12.5%)",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.18,
+        "scale_w": 1.18,
+        "scale_h": 1.18,
+        "keep_base": true
+      },
+      "evidence": "Car (n=135) med=(3.54, 1.49, 1.27), 0.0% Bang 4.3, E3=35.6%; sau gian 1.18x giu day med=(4.18, 1.75, 1.50), dat 65.2%, E3=0.7%, soi 2 box V3 khop than xe; QC 1/10 box ma E6 (10.0%)",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Car (n=123) va Cyclist (n=49) deu binh thuong (Pedestrian n=10 < 12 khong tinh loi lo); soi 4 box thay 1 loi le E1 o s04f13:p17; QC 2/13 box ma E6 (15.4%)",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 4,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "ALL",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "Car med(base-g)=+0.518m (E2=77.8%), Cyclist +0.555m (E2=71.4%); sau ha -0.45m Car +0.068m (E2=29.9%), diem trong box +23.2%, L-NONE; QC 3/11 box ma E6 bui cay (27.3%)",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 5,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}

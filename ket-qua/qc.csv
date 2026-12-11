@@ -1,0 +1,61 @@
+lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f29,p22,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo1,s01f29,p34,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P3,E7,nhe,Cam08+BEV: xe Mercedes trang dung duong nhung tam box hoi lech nhe ra vien cay
+lo1,s01f59,p5,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo1,s01f59,p16,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo1,s01f59,p19,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo1,s03f21,p1,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P3,E2,nhe,BEV/side r=0.4m: box gan ego day hoi cao +0.41m so voi ground_z
+lo1,s03f21,p17,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo1,s04f15,p8,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P3,E2,nhe,Cam09+side r=44.8m: xe bac o xa day hoi cao +0.42m
+lo1,s05f39,p38,Pedestrian,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo2,s01f44,p1,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo2,s01f44,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo2,s01f44,p11,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo2,s01f44,p29,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo2,s02f22,p8,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo2,s02f22,p14,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo2,s04f12,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo2,s05f28,p2,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo2,s05f28,p31,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo3,s01f33,p17,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,E4,chinh,Cam01: gan nham Cyclist len than xe con trang va ha day -0.78m
+lo3,s03f45,p21,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo3,s03f45,p28,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo3,s03f45,p29,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo3,s03f45,p31,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo3,s05f24,p7,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo3,s05f24,p21,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo3,s05f24,p33,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo4,s02f06,p16,Car,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,E6,chinh,Cam08: box ma gan nham vao bui cay ven duong
+lo4,s02f06,p31,Car,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo4,s02f27,p4,Pedestrian,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo4,s03f52,p3,Car,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo4,s03f52,p13,Car,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo4,s04f07,p14,Cyclist,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo4,s04f07,p21,Car,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo4,s04f27,p5,Car,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo4,s05f09,p8,Car,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo4,s05f09,p21,Car,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo5,s01f18,p11,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Cam01: box ma gan nham vao than cay/bui cay ben le
+lo5,s01f18,p19,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,chinh,Cam01: box ma Cyclist gan nham vao goc cay ven duong
+lo5,s01f18,p26,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo5,s01f18,p28,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo5,s01f40,p17,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo5,s01f40,p22,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo5,s01f40,p26,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo5,s02f33,p6,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo5,s04f13,p8,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo5,s04f58,p9,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo5,s05f19,p1,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo5,s05f19,p15,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo5,s05f19,p18,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo6,s01f43,p4,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo6,s01f43,p10,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo6,s01f43,p24,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo6,s01f56,p26,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo6,s02f34,p6,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo6,s02f34,p16,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo6,s02f34,p21,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,OK,,Khop LiDAR va camera trong dung sai sau sua
+lo6,s02f34,p27,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,E6,chinh,Cam01: box ma gan nham vao goc cay va cot den tren via he
+lo6,s03f57,p5,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,E6,chinh,Cam08: box ma Car gan nham vao hang rao/bui cay
+lo6,s03f57,p23,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,E6,chinh,Cam08: box ma Cyclist gan nham vao bui cay tron
+lo6,s04f47,p17,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P2,OK,,Khop LiDAR va camera trong dung sai sau sua

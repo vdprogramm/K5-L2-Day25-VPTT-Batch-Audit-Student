@@ -1,0 +1,35 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f29,p1,Cyclist,1,P1,N,,,all,N,V1 doc batch_report.json: lo1 canh bao L-XY shift_all=[-0.35 0.35] (+50.3% diem)
+lo2,s01f05,p2,Car,1,P1,N,OK,,all,N,V1 doc batch_report.json: lo2 khong co canh bao L-NONE
+lo3,s01f33,p2,Cyclist,1,P2,N,,,Cyclist,N,V1 doc batch_report.json: lo3 canh bao L-YAW 18/21 (85.7%) Cyclist nguoc lan
+lo4,s02f06,p1,Car,1,P2,N,,,Car,N,V1 doc batch_report.json: lo4 canh bao L-SIZE Car med (3.54 1.49 1.27) 0% Bang 4.3
+lo5,s01f18,p1,Car,1,P3,N,OK,,all,N,V1 doc batch_report.json: lo5 L-NONE (Pedestrian n=10 < 12 khong tinh loi lo)
+lo6,s01f43,p2,Car,1,P4,N,,,all,N,V1 doc batch_report.json: lo6 canh bao L-Z base-ground=+0.518m E2=77.8%
+lo1,s01f59,p28,Car,2,P2,Y,E7,nang,all,Y,r=12.2m cam09+BEV: box lech ra sau xe pts_in=1 bg=+0.68m do dich XY
+lo1,s04f15,p9,Car,2,P2,Y,E7,nang,all,Y,r=23.9m cam09+BEV: cum diem xe nam ngoai box pts_in=0 lech (-0.35 +0.35)
+lo1,s05f39,p43,Pedestrian,2,P2,Y,E7,nang,all,Y,r=24.4m cam01+BEV: nguoi di bo lech khoi tam box pts_in=2; xac nhan sua ca lo
+lo2,s05f28,p10,Cyclist,2,P2,Y,OK,,all,N,r=15.1m cam08+LiDAR: box om nguoi di xe dap pts_in=103 bg=-0.15m dung chieu
+lo2,s04f12,p4,Car,2,P2,Y,OK,,all,N,r=14.6m cam05+LiDAR: xe con 4.53x1.63x1.41 pts_in=866 bg=+0.12m khong loi he thong
+lo3,s03f45,p10,Cyclist,2,P3,Y,E1,nang,Cyclist,Y,r=15.2m cam08: xe may chay sang trai nhung mui ten yaw chi nguoc sang phai 180 deg
+lo3,s04f59,p9,Cyclist,2,P3,Y,E1,nang,Cyclist,Y,r=15.4m cam06: hai nguoi dap xe quay trai nhung yaw=5 deg chi nguoc sang phai
+lo3,s05f24,p30,Cyclist,2,P3,Y,E1,nang,Cyclist,Y,r=13.8m cam08: xe may di sang phai nhung yaw=296 deg chi nguoc sang trai; xac nhan L-YAW
+lo4,s02f06,p25,Car,2,P3,Y,E3,nang,Car,Y,r=18.9m cam01+LiDAR: box Car bi co 3.41x1.41x1.26 pts_in=2 duoi Bang 4.3
+lo4,s02f27,p18,Car,2,P3,Y,E3,nang,Car,Y,r=15.5m cam05+LiDAR: box 2.98x1.43x1.27 co nho hon cum diem xe thuc te
+lo4,s04f07,p22,Car,2,P3,Y,E3,nang,Car,Y,r=14.4m cam06+LiDAR: box 2.85x1.42x1.32 ngan thap hon noc xe; xac nhan L-SIZE
+lo5,s04f13,p17,Car,2,P4,Y,E1,chinh,single,N,r=14.6m cam05: day bam dat bg=0.00m nhung loi le yaw nguoc duoi xe van trang (khong phai loi lo)
+lo5,s01f40,p37,Car,2,P4,Y,OK,,all,N,r=14.5m cam05+LiDAR: box 4.46x1.85x1.48 pts_in=792 bg=+0.09m om sat xe
+lo6,s01f43,p9,Car,2,P1,Y,E2,nang,all,Y,r=14.5m cam06+side: box lo lung han tren capo xe bg=+0.81m pts_in=2
+lo6,s03f57,p15,Car,2,P1,Y,E2,nang,all,Y,r=17.0m cam06+side: box bay cao hon mat duong bg=+1.04m pts_in=1
+lo6,s04f47,p13,Car,2,P1,Y,E2,nang,all,Y,r=20.5m cam01+side: box lo lung bg=+1.08m pts_in=2; xac nhan L-Z
+lo1,s01f29,p13,Cyclist,3,P3,Y,OK,,all,Y,V3 sau sua (-0.35 +0.35): r=14.0m cam07 pts_in=438 bg=+0.04m om gon cum diem
+lo1,s05f39,p29,Car,3,P3,Y,OK,,all,Y,V3 sau sua (-0.35 +0.35): r=14.0m cam01 pts_in=853 bg=+0.07m om tron xe trang
+lo2,s02f22,p8,Car,3,P3,Y,OK,,all,N,V3 kiem tra lo sach: r=14.1m cam09 pts_in=255 bg=+0.18m dung chieu va vi tri
+lo2,s01f05,p15,Car,3,P3,Y,OK,,all,N,V3 kiem tra lo sach: r=14.3m cam05 pts_in=256 bg=-0.09m khong thay loi he thong
+lo3,s03f45,p5,Cyclist,3,P4,Y,OK,,Cyclist,Y,V3 sau xoay pi rad: r=14.0m cam08 pts_in=227 mui ten yaw dung huong chay
+lo3,s04f59,p14,Cyclist,3,P4,Y,OK,,Cyclist,Y,V3 sau xoay pi rad: r=14.4m cam06 pts_in=193 bg=-0.03m mui ten chi dung chieu xe dap
+lo4,s04f07,p2,Car,3,P4,Y,E6,nhe,Car,Y,V3 sau gian 1.18x: kich thuoc 3.77x1.69x1.46 bg=+0.06m (box le gan hang rao ven duong)
+lo4,s03f52,p4,Car,3,P4,Y,OK,,Car,Y,V3 sau gian 1.18x: kich thuoc 3.75x1.69x1.51 pts_in=203 het co nho kich thuoc he thong
+lo5,s05f19,p17,Car,3,P1,Y,OK,,all,N,V3 kiem tra lo sach: r=14.0m cam06 4.14x1.74x1.52 pts_in=867 dung huong khop xe
+lo5,s01f40,p11,Car,3,P1,Y,OK,,all,N,V3 kiem tra lo sach: r=14.2m cam05 3.53x1.63x1.47 pts_in=206 khong co loi ca lo
+lo6,s01f43,p33,Car,3,P2,Y,OK,,all,Y,V3 sau ha dz=-0.45m: r=14.0m cam06 pts_in=260 day ha ve sat mat duong
+lo6,s05f41,p19,Car,3,P2,Y,E7,nhe,all,Y,V3 sau ha dz=-0.45m: r=13.7m cam05 pts_in=24 ha z dung nhung box le bi lech nhe truoc xe buyt

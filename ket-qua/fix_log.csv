@@ -1,0 +1,5 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo1,all,ALL,"dx,dy","-0.35,+0.35","Toan lo lech mat bang XY so voi LiDAR (+50.3% diem khi dich)",220,"shift_all=[-0.35,0.35] pts=28652->43076 (+50.3%)","shift_car=[0,0] pts=34517 (+0.0%) L-NONE","s01f29:p13;s05f39:p29"
+lo3,class,Cyclist,dyaw,3.14159,"85.7% Cyclist nguoc chieu lan duong va 41.2% nguoc Car<=8m (xac nhan cam06/08)",38,"opp_lane=18/21 (85.7%) opp_car8m=7/17 (41.2%)","opp_lane=3/21 (14.3%) opp_car8m=3/17 (17.6%) L-NONE","s03f45:p5;s04f59:p14"
+lo4,class,Car,"scale_l,scale_w,scale_h,keep_base","1.18,1.18,1.18,True","Car bi co ~0.85x so voi Bang 4.3 va chieu cao cum diem LiDAR",135,"med=(3.54,1.49,1.27) in43=0.0% E3=35.6%","med=(4.18,1.75,1.50) in43=65.2% E3=0.7% L-NONE","s04f07:p2;s03f52:p4"
+lo6,all,ALL,dz,-0.45,"Toan lo bay cao hon mat dat ~0.45-0.55m (Car +0.518m Cyclist +0.555m)",192,"med(base-g) Car=+0.518m Cyc=+0.555m E2_car=77.8%","med(base-g) Car=+0.068m Cyc=+0.105m E2_car=29.9% L-NONE","s01f43:p33;s05f41:p19"
