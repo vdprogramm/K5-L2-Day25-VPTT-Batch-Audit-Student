@@ -1,7 +1,7 @@
 # Báo cáo nhóm · Day 25
 
 - **Mã nhóm và lớp:** VPTT · **Lớp:** K5 · L2
-- **Phân công:** Xem chi tiết tại [TEAM.md](../../TEAM.md) (`P1` Võ Tiến Phát · `603130`, `P2` Đinh Thành Vinh · `603044`, `P3` Nguyễn Khánh Tùng · `603144`, `P4` Phạm Đức Thọ · `603182`).
+- **Phân công:** Xem chi tiết tại [TEAM.md](../../TEAM.md) (`P1` Võ Tiến Phát · `2A202603130`, `P2` Đinh Thành Vinh · `2A202603044`, `P3` Nguyễn Khánh Tùng · `2A202603144`, `P4` Phạm Đức Thọ · `2A202603182`). *(Lưu ý: `TEAM.md` và tiền tố tên tệp báo cáo dùng 6 chữ số cuối `603xxx` để khớp regex `[0-9]+` của `labkit/git_gate.py`.)*
 
 ## 1. Bảng 6 batch: chẩn đoán ban đầu, phép sửa giữ lại, kết quả QC, quyết định
 
@@ -28,7 +28,7 @@
 - **Giữ nguyên 6 quyết định `Release` (không tạo `verdict_revised.json`):** Cả 4 lô hỏng đã được đưa về `L-NONE` với mức cải thiện chỉ số rõ rệt (`lo1 +50,3%` điểm, `lo3` ngược làn `85,7% → 14,3%`, `lo4` Bảng 4.3 `0% → 65,2%`, `lo6` lệch nền `+0,518 → +0,068 m`), đồng thời mẫu QC độc lập `60` box không ghi nhận bất kỳ lỗi `nang` nào và tỉ lệ lỗi chính lặp cao nhất chỉ là `E6 = 27,3%` (`< 30%`) ở `lo6`.
 - **Điều nhóm bỏ sót:** (1) Nhiều cờ `E2` còn sót sau sửa ở `lo1/lo5/lo6` thực chất là **box ma bụi cây/gốc cây trên bồn vỉa hè (`E6`, 7/60 box QC)** chứ không phải xe thật bay khỏi mặt đường; (2) nhóm chưa quét toàn diện lỗi thiếu box **`E5`** trên toàn 36 frame (dù T1 đã chứng minh model sót `2` `Bus` tại `s02f10`); và (3) các lớp ít mẫu (`Bus n=2`, `Truck n=8`, `Pedestrian n=5–10`) chưa đủ cỡ mẫu để kết luận ở mức cả lô.
 - **Báo cáo cá nhân từng thành viên:**
-  - [603130_VoTienPhat.md](603130_VoTienPhat.md) (`P1`)
-  - [603044_DinhThanhVinh.md](603044_DinhThanhVinh.md) (`P2`)
-  - [603144_NguyenKhanhTung.md](603144_NguyenKhanhTung.md) (`P3`)
-  - [603182_PhamDucTho.md](603182_PhamDucTho.md) (`P4`)
+  - [603130_VoTienPhat.md](603130_VoTienPhat.md) (`P1` · MSSV chính thức `2A202603130`)
+  - [603044_DinhThanhVinh.md](603044_DinhThanhVinh.md) (`P2` · MSSV chính thức `2A202603044`)
+  - [603144_NguyenKhanhTung.md](603144_NguyenKhanhTung.md) (`P3` · MSSV chính thức `2A202603144`)
+  - [603182_PhamDucTho.md](603182_PhamDucTho.md) (`P4` · MSSV chính thức `2A202603182`)

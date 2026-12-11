@@ -1,5 +1,6 @@
-# Báo cáo cá nhân · Võ Tiến Phát (`603130` · `P1`)
+# Báo cáo cá nhân · Võ Tiến Phát (`2A202603130` · `P1`)
 
+- **MSSV:** `2A202603130` *(mã số rút gọn khớp regex `[0-9]+` của `labkit`: `603130`)*
 - **Nhóm:** VPTT · **Lớp:** K5 · L2
 - **Vai trò theo [TEAM.md](../../TEAM.md):** Phụ trách nhật ký (`audit_log.csv`, `fix_log.csv`, ngân sách `40` lượt), `model_defect_report.md`, phiếu lỗi (`TK-1`…`TK-5`), rà soát tên tệp/kiểm tra `labkit`.
 - **Lô phụ trách theo vòng:** Vòng 1: `lo1, lo2` · Vòng 2: `lo6` (`3` box) · Vòng 3: `lo5` (`2` box) · QC `lo5` (`13` box).

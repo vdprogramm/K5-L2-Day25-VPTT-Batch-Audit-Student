@@ -1,5 +1,6 @@
-# Báo cáo cá nhân · Phạm Đức Thọ (`603182` · `P4`)
+# Báo cáo cá nhân · Phạm Đức Thọ (`2A202603182` · `P4`)
 
+- **MSSV:** `2A202603182` *(mã số rút gọn khớp regex `[0-9]+` của `labkit`: `603182`)*
 - **Nhóm:** VPTT · **Lớp:** K5 · L2
 - **Vai trò theo [TEAM.md](../../TEAM.md):** Phụ trách QC (`qc.csv` `≥ 60` box, `decision.md`, `diagnosis.json`), tổng hợp `group_report.md` và ghép `present.pdf`.
 - **Lô phụ trách theo vòng:** Vòng 1: `lo6` · Vòng 2: `lo5` (`2` box) · Vòng 3: `lo3, lo4` (`4` box) · QC `lo3, lo4` (`18` box) + tổng hợp `60` box toàn nhóm.

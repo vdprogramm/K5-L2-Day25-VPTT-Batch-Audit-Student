@@ -1,5 +1,6 @@
-# Báo cáo cá nhân · Nguyễn Khánh Tùng (`603144` · `P3`)
+# Báo cáo cá nhân · Nguyễn Khánh Tùng (`2A202603144` · `P3`)
 
+- **MSSV:** `2A202603144` *(mã số rút gọn khớp regex `[0-9]+` của `labkit`: `603144`)*
 - **Nhóm:** VPTT · **Lớp:** K5 · L2
 - **Vai trò theo [TEAM.md](../../TEAM.md):** Phụ trách hướng dẫn (`audit_plan.md`, mã lỗi, luật quyết định, `root_cause`), kiểm soát T1–T2, nhắc giờ/đổi vòng.
 - **Lô phụ trách theo vòng:** Vòng 1: `lo5` · Vòng 2: `lo3, lo4` (`6` box) · Vòng 3: `lo1, lo2` (`4` box) · QC `lo1, lo2` (`18` box).

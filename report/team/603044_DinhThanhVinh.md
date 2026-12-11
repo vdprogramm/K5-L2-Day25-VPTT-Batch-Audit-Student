@@ -1,5 +1,6 @@
-# Báo cáo cá nhân · Đinh Thành Vinh (`603044` · `P2`)
+# Báo cáo cá nhân · Đinh Thành Vinh (`2A202603044` · `P2`)
 
+- **MSSV:** `2A202603044` *(mã số rút gọn khớp regex `[0-9]+` của `labkit`: `603044`)*
 - **Nhóm:** VPTT · **Lớp:** K5 · L2
 - **Vai trò theo [TEAM.md](../../TEAM.md):** Phụ trách script (`src/batch_checks.py`, `fix_lot.py`), xuất `batch_report.json`, `flags.csv`, `script_note.md`, và các tệp `ket-qua/lo<n>_fixed.json`.
 - **Lô phụ trách theo vòng:** Vòng 1: `lo3, lo4` · Vòng 2: `lo1, lo2` (`5` box) · Vòng 3: `lo6` (`2` box) · QC `lo6` (`11` box).
